@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MV-Lab チュートリアル - 1枚の画像が、アートな動画に。</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Start Overlay -->
+    <div id="start-overlay" aria-hidden="false">
+        <div class="start-card">
+            <div class="start-title">アニメーションを開始</div>
+            <div class="start-sub">音声付きでデモをご覧いただけます</div>
+            <div class="start-actions">
+                <button id="start-btn" class="start-primary">🎬 再生する</button>
+                <button id="start-mute-btn" class="start-secondary">🔇 ミュートで再生</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Container -->
+    <div id="tutorial-container">
+        
+        <!-- Section 1: Opening (5s) -->
+        <section id="opening" class="tutorial-section active">
+            <div class="hero-background">
+                <div class="gradient-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">1枚の画像が、<br>アートな動画に。</h1>
+                    <div class="sparkle-effects"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Tool Opening (5s) -->
+        <section id="tool-opening" class="tutorial-section">
+            <div class="browser-mockup">
+                <div class="browser-header">
+                    <div class="browser-controls">
+                        <span class="control close"></span>
+                        <span class="control minimize"></span>
+                        <span class="control maximize"></span>
+                    </div>
+                    <div class="address-bar">
+                        <span class="typing-url">https://mv-lab.vercel.app/</span>
+                    </div>
+                </div>
+                <div class="browser-content">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+            <div class="narration-text">
+                今回は、画像をアップロードするだけで、<br>
+                簡単にエフェクト動画が作れるツールを使ってみましょう。
+            </div>
+        </section>
+
+        <!-- Section 3: Image Upload (10s) -->
+        <section id="image-upload" class="tutorial-section">
+            <div class="app-interface">
+                <div class="app-header">
+                    <h2>🎬 画像から動画生成ツール</h2>
+                    <p>1枚の画像から美しいモーション動画を作成</p>
+                </div>
+                <div class="step-indicator">
+                    <div class="step active">1</div>
+                    <div class="step">2</div>
+                    <div class="step">3</div>
+                    <div class="step">4</div>
+                </div>
+                <div class="upload-area">
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-icon">📁</div>
+                        <p>画像を<span class="no-break">ドラッグ＆ドロップ</span></p>
+                        <p class="sub-text">または クリックして選択</p>
+                        <p class="format-text">対応形式: JPG, PNG, WebP</p>
+                    </div>
+                </div>
+                <div class="file-preview" id="file-preview">
+                    <img src="" alt="Uploaded image" id="preview-image">
+                </div>
+            </div>
+            <div class="mouse-cursor" id="mouse-cursor"></div>
+            <div class="narration-text">
+                まず、動画にしたいお気に入りの画像を、<br>
+                ここにドラッグ＆ドロップします。
+            </div>
+        </section>
+
+        <!-- Section 4: Effect Selection (15s) -->
+        <section id="effect-selection" class="tutorial-section">
+            <div class="app-interface">
+                <div class="app-header">
+                    <h2>🎬 画像から動画生成ツール</h2>
+                </div>
+                <div class="step-indicator">
+                    <div class="step completed">1</div>
+                    <div class="step active">2</div>
+                    <div class="step active">3</div>
+                    <div class="step">4</div>
+                </div>
+                <div class="main-content">
+                    <div class="effect-panel">
+                        <h3>🎭 モーションエフェクトを選択</h3>
+                        <div class="effect-list">
+                            <div class="effect-item" data-effect="ken-burns">Ken Burns効果</div>
+                            <div class="effect-item" data-effect="pan">パン効果</div>
+                            <div class="effect-item" data-effect="fade">フェード効果</div>
+                            <div class="effect-item selected" data-effect="glitch">グリッチ効果</div>
+                            <div class="effect-item" data-effect="sparkle">スパークル効果</div>
+                            <div class="effect-item" data-effect="crystal">クリスタル効果</div>
+                        </div>
+                        <div class="parameter-controls">
+                            <div class="control-group">
+                                <label>強度</label>
+                                <input type="range" class="slider" min="0" max="100" value="50">
+                            </div>
+                            <div class="control-group">
+                                <label>速度</label>
+                                <input type="range" class="slider" min="0" max="100" value="30">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="preview-panel">
+                        <h3>👀 プレビュー</h3>
+                        <div class="preview-area">
+                            <div class="preview-video" id="preview-video">
+                                <div class="glitch-effect"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mouse-cursor" id="mouse-cursor-2"></div>
+            <div class="narration-text">
+                次に、豊富なリストから好きなエフェクトを選びます。<br>
+                プレビューで効果を確認しながら、パラメータを調整して、<br>
+                自分好みの表現を探求できます。
+            </div>
+        </section>
+
+        <!-- Section 5: Render & Save (10s) -->
+        <section id="render-save" class="tutorial-section">
+            <div class="app-interface">
+                <div class="app-header">
+                    <h2>🎬 画像から動画生成ツール</h2>
+                </div>
+                <div class="step-indicator">
+                    <div class="step completed">1</div>
+                    <div class="step completed">2</div>
+                    <div class="step completed">3</div>
+                    <div class="step active">4</div>
+                </div>
+                <div class="render-section">
+                    <h3>🎦 動画を書き出し</h3>
+                    <div class="render-controls">
+                        <button class="render-btn" id="render-btn">
+                            <span class="btn-text">レンダー開始</span>
+                            <span class="btn-icon">🎬</span>
+                        </button>
+                    </div>
+                    <div class="progress-area" id="progress-area">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <p class="progress-text">動画を生成中... <span id="progress-percent">0%</span></p>
+                    </div>
+                    <div class="download-area" id="download-area">
+                        <div class="success-message">
+                            <h4>✅ <span class="no-break">動画の生成が完了しました！</span></h4>
+                            <button class="download-btn" id="download-btn">
+                                <span class="btn-text">ダウンロード</span>
+                                <span class="btn-icon">⬇️</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mouse-cursor" id="mouse-cursor-3"></div>
+            <div class="narration-text">
+                デザインが決まったらレンダーボタンを押して、<br>
+                完成した動画をダウンロードしましょう。
+            </div>
+        </section>
+
+        <!-- Section 6: Ending (5s) -->
+        <section id="ending" class="tutorial-section">
+            <div class="ending-background">
+                <!-- Simulated background video (animated gradient) -->
+                <div class="ending-video-bg">
+                    <div class="ending-video-layer"></div>
+                </div>
+
+                <!-- Message shows first, then fades out -->
+                <div class="ending-message" id="ending-message">
+                    <h1>あなたの写真が、<br>動き出す。</h1>
+                </div>
+
+                <!-- Brand info fades in after message -->
+                <div class="brand-info" id="brand-info">
+                    <div class="logo">🎬 MV-Lab</div>
+                    <p class="site-url">https://mv-lab.vercel.app/</p>
+                </div>
+            </div>
+        </section>
+
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
